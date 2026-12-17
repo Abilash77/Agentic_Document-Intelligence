@@ -79,23 +79,41 @@ For architectural specifications, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.m
 
 ## Architecture Workflow
 
-```text
-Document Ingestion Flow (Implemented in backend/app/ingestion.py):
-  User / Client -> Validation (ext in {.pdf,.txt,.md,.markdown}, non-empty, <=15MB)
-                -> Text Extraction (pypdf / PyMuPDF fallback / Markdown & Text parsers)
-                -> Parent-Child Chunking (1200/350 chars) & SHA-256 Metadata
-                -> Embedding Generation (backend/app/provider_utils.py: Ollama or OpenAI)
-                -> Vector Store Upsert (ChromaDB or Pinecone) + DocumentRegistry Persistence
+### 1. Document Ingestion Flow
 
-Agentic Query Flow (Target Phases 2-3):
-  User -> Frontend Interface -> FastAPI Backend -> LangGraph StateGraph
-       -> Guardrails (Injection / Secret / PII) -> Planner & Multi-Source Router
-       -> Retrieval Agents (Vector + Parent-Child, Kuzu GraphRAG, Read-Only SQLite)
-       -> Evidence Fusion -> Grounded Answer Synthesis (LLM)
-       -> Verification & Bounded Repair -> [Evidence N] Source Citations -> User
+```mermaid
+flowchart TD
+    A["User / Client"] --> B["File Validation<br/>PDF, DOCX, TXT, MD, MARKDOWN<br/>Non-empty, Maximum 15 MB"]
+    B --> C["Text Extraction<br/>pypdf / PyMuPDF fallback, python-docx<br/>Markdown & Text Parsers"]
+    C --> D["Parent-Child Chunking<br/>1200 / 350 characters<br/>SHA-256 Metadata"]
+    D --> E["Embedding Generation<br/>Ollama or OpenAI"]
+    E --> F["Vector Store Upsert<br/>ChromaDB or Pinecone"]
+    F --> G["Kuzu Entities & DocumentRegistry Persistence"]
 ```
 
-See [docs/WORKFLOW.md](docs/WORKFLOW.md) for detailed Mermaid diagrams.
+### 2. Agentic Query Flow
+
+```mermaid
+flowchart TD
+    A["User"] --> B["Frontend Interface"]
+    B --> C["FastAPI Backend"]
+    C --> D["LangGraph StateGraph"]
+    D --> E["Guardrails<br/>Injection / Secret / PII"]
+    E --> F["Planner & Multi-Source Router"]
+    F --> G["Retrieval Agents"]
+    G --> G1["Vector + Parent-Child Retrieval"]
+    G --> G2["Kuzu GraphRAG"]
+    G --> G3["Read-Only SQLite"]
+    G1 --> H["Evidence Fusion"]
+    G2 --> H
+    G3 --> H
+    H --> I["Grounded Answer Synthesis<br/>LLM (Ollama / Groq / OpenAI)"]
+    I --> J["Verification & Bounded Repair"]
+    J --> K["Evidence-Based Source Citations"]
+    K --> L["User"]
+```
+
+See [docs/WORKFLOW.md](docs/WORKFLOW.md) for detailed sequence and state diagrams.
 
 ---
 

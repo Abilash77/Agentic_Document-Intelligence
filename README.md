@@ -299,7 +299,3 @@ Phase 1 includes unit and persistence tests in `tests/test_ollama_and_chroma_pro
 - **Repository:** `Agentic-Document-Intelligence`
 
 ---
-
-## Third-Party Libraries & Licensing
-
-This clean-room repository is authored independently by **Abilash Aruva** using standard open-source third-party packages declared in `requirements.txt` (including FastAPI, LangGraph, ChromaDB, Kuzu, `pypdf`, `pydantic`, and `openai`) under their respective open-source licenses.

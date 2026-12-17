@@ -1,0 +1,56 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.cer
+*.secret
+*.secrets
+*credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Node / Next.js
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.npm-cache/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+
+# Runtime Data & Logs
+artifacts/chroma_db*/
+artifacts/uploaded*/
+artifacts/kuzu_db*/
+artifacts/sql_db*/
+*.sqlite-shm
+*.sqlite-wal
+*.kuzu
+*.log
+*.out
+*.err
+tmp/
+temp/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+python-multipart
+python-docx
+pinecone
+openai
+pypdf
+langchain-text-splitters
+kuzu
+langgraph
+chromadb
+pytest
+httpx
